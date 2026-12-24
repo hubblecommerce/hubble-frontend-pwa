@@ -75,7 +75,7 @@
         "@nuxt/eslint-config": "^1.17.0",
         "@nuxtjs/color-mode": "^4.2.0",
         "@nuxtjs/i18n": "^10.8.0",
-        "@pinia/nuxt": "^1.0.3",
+        "@pinia/nuxt": "^1.0.4",
         "@tailwindcss/vite": "^4.3.5",
         "@vuepress/bundler-vite": "^2.0.0-rc.33",
         "@vuepress/theme-default": "^2.0.0-rc.144",
