@@ -1,17 +1,23 @@
 import { viteBundler } from '@vuepress/bundler-vite'
-import { themeDefault } from '@vuepress/theme-default'
+import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
     lang: 'en-US',
     title: 'hubble PWA Docs',
     description: 'Developer Documentation for hubble PWA',
-    bundler: viteBundler(),
-    userStyle: '.vuepress/styles/index.scss',
-    theme: themeDefault({
+    bundler: viteBundler({
+        viteOptions: {
+            ssr: {
+                noExternal: ['@vuepress/theme-helper'],
+            },
+        },
+    }),
+    userStyle: '.vuepress/styles/index.css',
+    theme: defaultTheme({
         contributors: false,
         lastUpdated: false,
-        nav: [
+        navbar: [
             { text: 'PWA', link: '/pwa/what/overview' },
             { text: 'Demo', link: 'https://hubble-pwa-demo.vercel.app/' },
             { text: 'Website', link: 'https://www.hubblecommerce.io/' },
