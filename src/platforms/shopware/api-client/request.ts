@@ -16,7 +16,7 @@ import type { OpenAPIConfig } from './OpenAPI';
 import { usePlatform } from '#imports'
 // @ts-ignore
 import { OpenAPI } from './OpenAPI'
-import { useCookie, useNuxtApp } from '#imports'
+import { createError, useCookie, useNuxtApp } from '#imports'
 // @ts-ignore
 import { hblGetRequestCookie } from './utils/hblGetRequestCookie'
 import { type Pinia, storeToRefs } from 'pinia'
@@ -79,7 +79,25 @@ const getUrl = (config: OpenAPIConfig, options: ApiRequestOptions): string => {
     return url;
 };
 
-const catchErrorCodes = (options: ApiRequestOptions, result: any): ApiError | boolean => {
+// Wrap in createError() so Nitro treats it as handled and keeps the real
+// statusCode in production instead of masking it as 500 (GHSA-96x6-fvhx-49hg).
+const toNuxtError = (apiError: ApiError) => {
+    const nuxtError = createError({
+        statusCode: apiError.statusCode,
+        statusMessage: apiError.statusMessage,
+        message: apiError.message,
+        fatal: false,
+    });
+    // @ts-ignore
+    nuxtError.body = apiError.body;
+    // @ts-ignore
+    nuxtError.url = apiError.url;
+    // @ts-ignore
+    nuxtError.request = apiError.request;
+    return nuxtError;
+};
+
+const catchErrorCodes = (options: ApiRequestOptions, result: any): any => {
     const response = result.response
 
     if (!response) {
@@ -101,11 +119,11 @@ const catchErrorCodes = (options: ApiRequestOptions, result: any): ApiError | bo
     let error = errors[response.status];
 
     if (error) {
-        return new ApiError(options, response, error);
+        return toNuxtError(new ApiError(options, response, error));
     }
 
     if (!response.ok) {
-        return new ApiError(options, response, 'Generic Error');
+        return toNuxtError(new ApiError(options, response, 'Generic Error'));
     }
 
     return false
