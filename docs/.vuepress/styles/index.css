@@ -1,5 +1,5 @@
 :root {
-  // brand colors
+  /* brand colors */
   --vp-c-accent: #A20158;
   --vp-c-accent-bg: #c0026b;
   --vp-c-accent-hover: #A20158;
@@ -8,7 +8,7 @@
 }
 
 [data-theme=dark] {
-  // brand colors darkmode
+  /* brand colors darkmode */
   --vp-c-accent: #d00171;
   --vp-c-accent-bg: #f60189;
   --vp-c-accent-hover: #d00171;
@@ -16,7 +16,7 @@
   --vp-c-acc: #d00171;
 }
 
-// Handle darkmode logo inside contents
+/* Handle darkmode logo inside contents */
 .logo-bright {
   display: block;
 }
@@ -25,14 +25,12 @@
   display: none;
 }
 
-[data-theme=dark] {
-  .logo-bright {
-    display: none;
-  }
+[data-theme=dark] .logo-bright {
+  display: none;
+}
 
-  .logo-dark {
-    display: block;
-  }
+[data-theme=dark] .logo-dark {
+  display: block;
 }
 
 .contains-task-list {
