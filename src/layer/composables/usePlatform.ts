@@ -1,9 +1,10 @@
 import { defineStore, storeToRefs } from 'pinia'
-import { ref, type Ref } from 'vue'
+import { ref, toRaw, type Ref } from 'vue'
 import { SystemContextShopware } from '@hubblecommerce/hubble/platforms/shopware/api-client'
 import {
     useCookie,
     useRuntimeConfig,
+    useState,
     useCustomer,
     hblMapSession,
     hblMapSalutations,
@@ -27,12 +28,14 @@ export const usePlatform = defineStore('use-platform', (): HblIUsePlatform => {
     const apiUrl = runtimeConfig.public.apiBaseUrl as string
     const apiAuthToken = runtimeConfig.public.apiSwAccessKey as string
 
-    const platformLanguages = runtimeConfig.public.platformLanguages as {
+    // toRaw() keeps this out of Pinia's state hydration, which otherwise
+    // truncates reactive arrays on the client (pinia#3179).
+    const platformLanguages = toRaw(useState('hbl-platform-languages', () => runtimeConfig.public.platformLanguages as {
         route: string,
         id: string,
         key: string,
         name: string
-    }[]
+    }[]).value)
 
     function setSessionToken (token: string | null | undefined): void {
         // @ts-ignore
