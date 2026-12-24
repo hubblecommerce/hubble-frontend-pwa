@@ -78,7 +78,7 @@
         "@pinia/nuxt": "^1.0.3",
         "@tailwindcss/vite": "^4.3.5",
         "@vuepress/bundler-vite": "^2.0.0-rc.33",
-        "@vuepress/theme-default": "^2.0.0-rc.142",
+        "@vuepress/theme-default": "^2.0.0-rc.144",
         "@vueuse/core": "^15.1.0",
         "@vueuse/integrations": "^15.1.0",
         "@vueuse/nuxt": "^15.1.0",
