@@ -41,8 +41,8 @@
                     @loading="variantLoading = $event"
                 />
 
-                <div class="card-actions justify-between items-end flex-nowrap">
-                    <fieldset class="fieldset w-20">
+                <div class="card-actions justify-between items-end flex-nowrap gap-3">
+                    <div class="flex flex-col w-24 shrink-0">
                         <label for="quantity" class="label">Quantity</label>
                         <input
                             id="quantity"
@@ -50,11 +50,11 @@
                             type="number"
                             min="1"
                             :max="product.stock"
-                            class="input input-secondary w-full max-w-xs"
+                            class="input input-secondary w-full"
                         >
-                    </fieldset>
+                    </div>
 
-                    <button :disabled="loading" class="btn btn-primary w-full flex-shrink" @click="onClickAddToCart(qty, product.id)">
+                    <button :disabled="loading" class="btn btn-primary flex-1" @click="onClickAddToCart(qty, product.id)">
                         <span v-if="loading" class="loading" />
                         <span v-if="!loading">Add to cart</span>
                     </button>
