@@ -55,7 +55,7 @@ Cypress.Commands.add('waitForHydration', (timeout = 10000) => {
 })
 
 Cypress.Commands.add('selectFirstCategory', () => {
-    cy.get('.menu.menu-horizontal > li:first > details > summary > a').click()
+    cy.get('.navbar-center li:first > a').click()
 })
 
 Cypress.Commands.add('selectRandomProduct', () => {

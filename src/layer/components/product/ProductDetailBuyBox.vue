@@ -41,8 +41,8 @@
                     @loading="variantLoading = $event"
                 />
 
-                <div class="card-actions justify-between items-end flex-nowrap">
-                    <fieldset class="fieldset w-20">
+                <div class="card-actions justify-between items-end flex-nowrap gap-3">
+                    <div class="flex flex-col w-24 shrink-0">
                         <label for="quantity" class="label">Quantity</label>
                         <input
                             id="quantity"
@@ -50,11 +50,11 @@
                             type="number"
                             min="1"
                             :max="product.stock"
-                            class="input input-secondary w-full max-w-xs"
+                            class="input input-secondary w-full"
                         >
-                    </fieldset>
+                    </div>
 
-                    <button :disabled="loading" class="btn btn-primary w-full flex-shrink" @click="onClickAddToCart(qty, product.id)">
+                    <button :disabled="loading" class="btn btn-primary flex-1" @click="onClickAddToCart(qty, product.id)">
                         <span v-if="loading" class="loading" />
                         <span v-if="!loading">Add to cart</span>
                     </button>
@@ -69,11 +69,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { type HblProduct } from '../../types'
-import { useCart, useNotification, useCurrency, useNuxtApp } from '#imports'
+import { useCart, useCurrency, useNuxtApp } from '#imports'
 
 const { t } = useI18n()
 
@@ -87,7 +87,6 @@ const qty = ref<number>(1)
 const cartStore = useCart()
 const { error: cartError } = storeToRefs(cartStore)
 const { addToCart } = cartStore
-const { showNotification } = useNotification()
 const variantLoading = ref(false)
 const isAddingToCart = ref(false)
 const loading = computed(() => {
@@ -103,10 +102,6 @@ async function onClickAddToCart (qty: number, id: string) {
         $hblBus.$emit('addToCart', { qty, product: product.value })
     }
 }
-
-watch(cartError, (value) => {
-    showNotification(value, 'error', true)
-})
 
 const { $hblBus } = useNuxtApp()
 $hblBus.$on('productVariantChanged', eventListenerBuyBox)

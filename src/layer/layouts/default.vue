@@ -31,6 +31,7 @@
                 <LazyDrawerContextCart v-if="drawerContext === 'cart'" />
                 <LazyDrawerContextWishlist v-if="drawerContext === 'wishlist'" />
                 <LazyDrawerContextSearch v-if="drawerContext === 'search'" />
+                <LazyDrawerContextNavigation v-if="drawerContext === 'navigation'" />
                 <misc-plugin-slot name="layouts-default-drawer-overlay-after" :events="{}" :data="{}" />
             </div>
         </div>

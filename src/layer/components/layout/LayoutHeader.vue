@@ -3,7 +3,7 @@
         <nav class="bg-base-100 shadow-md relative z-40">
             <div class="navbar container m-auto px-2 lg:px-6">
                 <div class="navbar-start">
-                    <LayoutNavigationMobile :navigation="navigation" />
+                    <LayoutNavigationMobile />
                     <MiscLink to="/" class="btn btn-ghost normal-case text-xl p-0">
                         hubble PWA
                     </MiscLink>
